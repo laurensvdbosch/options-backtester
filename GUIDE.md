@@ -1,7 +1,5 @@
 # Plain-English guide to this project
 
-The README is the technical document. This file is the friendly one: where things are, how to change them, and how to talk about the project.
-
 ---
 
 ## 1. What this thing actually does
@@ -36,8 +34,6 @@ options-backtester/
 ├── tests/                   <- automated checks that the maths is right
 └── output/                  <- created when you run it: report.md, charts, spreadsheets
 ```
-
-If you only ever open two things, make them `examples/run_comparison.py` and the `optbt/strategy/` folder.
 
 ---
 
@@ -109,29 +105,3 @@ Good next strategies to try, roughly in order of difficulty: a protective put, a
 Run `python -m pytest` after changes to the engine itself. It takes ten seconds and tells you if you broke the maths. Strategy changes don't need it.
 
 ---
-
-## 6. Putting it on your CV
-
-Be honest about how it was made: it was built with an AI coding assistant to your specification, and the value you bring is understanding what it does and why. Interviewers will ask, so make sure you can explain these in your own words:
-
-- Why simulate prices instead of using real option data, and what that costs you in realism.
-- Why fills are not at the mid price, and why far out-of-the-money options have the widest spreads in percentage terms.
-- What Sharpe, max drawdown and win rate each tell you, and why a 97% win rate can still be a bad strategy.
-- What delta and vega mean for a short strangle, and what the Greeks chart shows.
-- Why the bull put spread went from profitable to losing once costs were added.
-
-A CV line that fits on one or two bullets:
-
-> **Options strategy backtester (Python)** — Built a modular backtesting engine that simulates an underlying (GBM / Heston stochastic volatility), prices a full option chain daily with Black-Scholes and a skewed implied-vol surface, and models realistic execution (bid-ask spread, liquidity-based slippage, commissions, cash/physical expiry settlement). Reports Sharpe, Sortino, drawdown, win rate and daily Greek exposure; 100+ unit tests. Used it to show that a short put spread's edge is fully consumed by transaction costs.
-
-Good places to mention it: a "Projects" section on the CV, a GitHub repository (the `.gitignore` is already set up, and the charts in `docs/` will show on the GitHub page), and a LinkedIn post with the equity chart and one sentence about what costs did to the spread strategy.
-
-To put it on GitHub, you'll need a free account and the `git` tool, then from this folder:
-
-```
-git init
-git add .
-git commit -m "Options backtesting engine"
-```
-
-and follow GitHub's "create a new repository" instructions to push it. Ask me and I'll walk you through it.
