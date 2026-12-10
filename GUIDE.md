@@ -23,16 +23,16 @@ At the end it tells you how the strategy did, and it runs everything twice: once
 options-backtester/
 ├── GUIDE.md                 <- you are here
 ├── README.md                <- the full technical write-up
-├── examples/run_comparison.py   <- THE FILE YOU RUN. Lists which strategies to test.
-├── optbt/                   <- the engine (you rarely need to touch this)
-│   ├── strategy/            <- THE FOLDER YOU EDIT. One file per strategy.
+├── examples/run_comparison.py   <- THE FILE TO RUN. Lists which strategies to test.
+├── optbt/                   <- the engine
+│   ├── strategy/            <- THE FOLDER TO EDIT. One file per strategy.
 │   ├── config.py            <- market and cost settings (starting cash, volatility, commissions...)
 │   ├── market/              <- fake stock prices and option prices
 │   ├── execution/           <- the fake broker: fills, costs, expiry
 │   ├── analytics/           <- Sharpe, drawdown, win rate, Greeks
 │   └── reporting/           <- the report and the charts
-├── tests/                   <- automated checks that the maths is right
-└── output/                  <- created when you run it: report.md, charts, spreadsheets
+├── tests/                   <- automated checks that the math is right
+└── output/                  <- created when run: report.md, charts, spreadsheets
 ```
 
 ---
@@ -49,7 +49,7 @@ Wait about 30 seconds. Then open the `output` folder:
 
 - `report.md` is the results table. Open it in any text editor, or in VS Code for nice formatting.
 - `equity_comparison.png` shows the account value over time, with and without costs.
-- `*_greeks.png` shows your risk exposure over time for each strategy.
+- `*_greeks.png` shows the risk exposure over time for each strategy.
 - The `.csv` files open in Excel: every trade, every fill, every expiry.
 
 Useful variations:
@@ -78,7 +78,7 @@ Change `0.20` to `0.30` for a 30-delta call, `0.5` to `0.7` for a 70% profit tar
 
 ---
 
-## 5. Adding your own strategy (when you're ready)
+## 5. Adding another strategy
 
 Copy `optbt/strategy/short_call.py`, rename it, and change three things:
 
@@ -88,7 +88,7 @@ Copy `optbt/strategy/short_call.py`, rename it, and change three things:
 
 Inside `on_bar` you have a variable `ctx` (context) that answers questions about today:
 
-| You want to know... | Use |
+| I want to know | Use |
 |---|---|
 | a call or put with a certain delta, expiring in 30 to 45 days | `ctx.chain.find(OptionType.CALL, target_delta=0.30, min_dte=30, max_dte=45)` |
 | the same but by strike | `ctx.chain.find(OptionType.PUT, strike=95, min_dte=30, max_dte=45)` |
@@ -102,6 +102,6 @@ And you return orders like `Order(quote.contract, Side.SELL, 1, tag=self.next_ta
 
 Good next strategies to try, roughly in order of difficulty: a protective put, an iron condor (four legs), a calendar spread (two expiries), and a delta-hedged straddle that uses `ctx.greeks["delta"]` to trade shares against the options.
 
-Run `python -m pytest` after changes to the engine itself. It takes ten seconds and tells you if you broke the maths. Strategy changes don't need it.
+Run `python -m pytest` after changes to the engine itself.
 
 ---
